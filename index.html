@@ -191,6 +191,10 @@
     .delay-alert.visible{display:block}.delay-alert strong{color:#b42318}
     .station-meta{color:var(--muted);font-size:.8rem;line-height:1.5}
 
+
+    .radar-shortcut{position:relative;display:inline-block}.radar-shortcut summary{list-style:none;cursor:pointer}.radar-shortcut summary::-webkit-details-marker{display:none}.radar-shortcut-panel{position:absolute;z-index:50;right:0;top:calc(100% + 8px);width:min(88vw,360px);padding:12px;background:var(--panel,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18)}.radar-shortcut-panel input{box-sizing:border-box;width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit}.radar-shortcut-actions{display:flex;gap:8px;margin-top:8px}.radar-shortcut-actions button{flex:1}
+    .gyogun-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.gyogun-card{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card,rgba(127,127,127,.06));min-width:0}.gyogun-card strong{display:block;margin-bottom:5px}.gyogun-card p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.gyogun-note{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.10);font-size:.85rem;line-height:1.5}@media(max-width:620px){.gyogun-grid{grid-template-columns:1fr}.radar-shortcut-panel{right:auto;left:0}}
+
 </style>
 </head>
 <body>
@@ -209,7 +213,7 @@
           <p class="gps-address" id="gps-address">位置情報の許可が必要です</p>
           <p class="gps-status" id="gps-status" aria-live="polite">許可すると移動に合わせて住所を更新します</p>
         </div>
-        <button class="gps-button" id="gps-start" type="button">GPS監視を開始</button>
+        <button class="gps-button" id="gps-start" type="button">位置情報を許可</button>
       </section>
     </div>
   </header>
@@ -220,10 +224,11 @@
       <a class="link-button" id="jr-app-open" href="https://jreast-app.onelink.me/AUmo?c=jreappstart&pid=jreast-app&af_ios_url=https%3A%2F%2Fitunes.apple.com%2Fjp%2Fapp%2Fapple-store%2Fid820004378%3Fpt%3D641888%26ct%3Dekinet%26mt%3D8" rel="noopener">🚃 JR東日本アプリ【公式】を開く</a>
       <a class="link-button" id="google-translate-open" href="googletranslate://" target="_blank" rel="noopener noreferrer">🌐 Google翻訳アプリを起動</a>
       <a class="link-button" id="hills-app-open" href="https://apps.apple.com/app/id1537350778" target="_blank" rel="noopener noreferrer">🏙️ ヒルズアプリを開く</a>
+      <a class="link-button" id="haneda-radar-open" href="https://sunny-kasetaku.github.io/haneda-radar/" target="_blank" rel="noopener noreferrer">📡 羽田レーダーを開く ↗</a>
     </nav>
     <section class="section" aria-labelledby="stations-heading">
       <div class="section-head"><div><h2 id="stations-heading">🚉 現在地から3km以内の駅</h2><p class="section-note">GPS取得後に検索。地下鉄を含み、路面電車・ライトレールは除外します。</p></div><button id="station-refresh" type="button">駅を検索</button></div>
-      <div class="station-meta" id="station-status">GPS取得後に自動検索・定期更新します。</div>
+      <div class="station-meta" id="station-status">位置情報を許可すると、周辺の駅を検索できます。</div>
       <div class="event-display" aria-live="polite">
         <h3 style="margin:0;font-size:1rem">📍 登録済みイベント</h3>
         <p class="muted" style="margin:5px 0 0">登録したイベント一覧画像は常時表示されます。時刻付きテキストイベントの強調表示も引き続き利用できます。</p>
@@ -275,15 +280,7 @@
           <p class="section-note">待機プール全体と東側を並べて表示</p>
         </div>
       </div>
-      <div class="info-panel" style="display:block; margin-bottom:12px;">
-        <div><strong>🔗 羽田レーダー（毎日変わるURL）</strong><p class="section-note">その日のURLを貼り付けて保存できます。次回以降も入力欄に保持されます。</p></div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-          <input id="haneda-radar-url" type="url" inputmode="url" autocomplete="url" placeholder="https://… 今日の羽田レーダーURLを貼り付け" aria-label="羽田レーダーのURL" style="flex:1 1 260px; min-width:0; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font:inherit;">
-          <button type="button" id="save-haneda-radar-url">URLを保存</button>
-          <button type="button" id="open-haneda-radar-url">サイトに飛ぶ ↗</button>
-        </div>
-        <p id="haneda-radar-status" class="section-note" role="status" aria-live="polite" style="margin-top:7px;"></p>
-      </div>
+      <div class="info-panel" style="display:block;margin-bottom:12px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><strong>🐟 魚群 - 羽田空港アナリティクス</strong><p class="section-note">羽田の到着便・乗り場別の情報を確認</p></div><a class="link-button" href="https://apps.apple.com/jp/app/%E9%AD%9A%E7%BE%A4-%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF-%E3%82%A2%E3%83%8A%E3%83%AA%E3%83%86%E3%82%A3%E3%82%AF%E3%82%B9/id6834994252" target="_blank" rel="noopener noreferrer">魚群アプリを開く ↗</a></div><div class="gyogun-grid"><article class="gyogun-card"><strong>🐟 魚群レーダー</strong><p>今後60分の到着便を乗り場別・座席数別に表示</p></article><article class="gyogun-card"><strong>🚕 番の予想</strong><p>待機列ごとの有利さの目安（◎・○・△）</p></article><article class="gyogun-card"><strong>🛬 滑走路</strong><p>到着便とターミナル到着情報を確認</p></article></div><p class="gyogun-note" id="gyogun-integration-status">表示枠を追加しました。魚群のリアルタイムデータを直接表示するには、提供元データへのアクセス方法・利用条件の確認が必要です。現在ここにはライブデータは表示していません。</p></div>
       <div class="camera-grid">
         <article class="camera">
           <h3 class="camera-title">待機プール</h3>
@@ -516,8 +513,6 @@
       // watchPositionでGPS座標を常時監視します（30秒ごとのポーリングに限定しません）。
     }
     gpsStart.addEventListener('click', startGps);
-    // ページ表示時にGPS監視を自動開始（位置情報の許可は端末側で必要）。
-    startGps();
 
     // JR東日本アプリへの公式誘導リンク（iPhoneでアプリが起動することをユーザー確認済み）。
     // 通常のリンク遷移を利用し、アプリ／App Storeへの振り分けはリンク側に任せます。
@@ -871,35 +866,19 @@
       return line;
     }
 
-    // 周辺駅：駅番号はOpenStreetMapの駅タグに登録されているものだけ表示（番号の推測・捏造はしない）。
-    // 同じ駅名でも300m以上離れた駅は別枠として扱う。
-    function stationCodeFromTags(tags) {
-      const values = [tags.ref, tags['ref:station'], tags['station:ref'], tags['subway:ref'], tags['railway:ref']];
-      const codes = [];
-      for (const value of values) {
-        if (!value) continue;
-        for (const token of String(value).split(/[;,／\s]+/)) {
-          const code = token.trim().toUpperCase();
-          if (/^[A-Z]{1,3}\d{1,3}$/.test(code) && !codes.includes(code)) codes.push(code);
-        }
-      }
-      return codes;
-    }
+    // 周辺駅：Overpass APIを使用し、路面電車・ライトレールを除外。駅名が同じで近接する重複候補は統合。
     let lastGpsPoint = null;
     const originalUpdateAddress = updateAddress;
     updateAddress = async function(lat, lon, accuracy) { lastGpsPoint={lat,lon}; await originalUpdateAddress(lat,lon,accuracy); };
-    let stationSearchSequence = 0;
     async function findNearbyStations(){
       const status=document.getElementById('station-status'), list=document.getElementById('station-list');
-      const searchSequence = ++stationSearchSequence;
-      list.replaceChildren(); // 更新前に前回分を消し、再検索のたびに件数が増える不具合を防止
-      if(!lastGpsPoint){status.textContent='GPSの許可が必要です。ブラウザの設定で位置情報を許可してください。';return;}
-      status.textContent='3km以内の駅を更新中…';
+      if(!lastGpsPoint){status.textContent='先に「位置情報を許可」を押してください。';return;}
+      status.textContent='3km以内の駅を検索中…'; list.replaceChildren();
       const {lat,lon}=lastGpsPoint;
       const query=`[out:json][timeout:20];(node(around:3000,${lat},${lon})[railway=station];way(around:3000,${lat},${lon})[railway=station];relation(around:3000,${lat},${lon})[railway=station];node(around:3000,${lat},${lon})[station=subway];);out center tags;`;
       try{
         const res=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query)); if(!res.ok)throw Error('検索サービス応答エラー');
-        const data=await res.json(); if(searchSequence!==stationSearchSequence)return; const candidates=[];
+        const data=await res.json(); const candidates=[];
         for(const e of data.elements||[]){const t=e.tags||{}; if(t.railway==='tram_stop'||t.railway==='light_rail'||t.railway==='halt'||t.railway==='platform'||t.usage==='tourism')continue;
           const name=t['name:ja']||t.name; if(!name)continue;
           const lat2=e.lat??e.center?.lat, lon2=e.lon??e.center?.lon;if(lat2==null||lon2==null)continue;
@@ -916,40 +895,17 @@
           else if(/東京地下鉄|東京メトロ/i.test(operator)) line='東京メトロ（路線名データなし）';
           else if(/都営地下鉄|東京都交通局/i.test(operator)) line='都営地下鉄（路線名データなし）';
           else if(operator) line=operator;
-          candidates.push({name,dist,subway,line,codes:stationCodeFromTags(t),lat:lat2,lon:lon2}); }
+          candidates.push({name,dist,subway,line,lat:lat2,lon:lon2}); }
         candidates.sort((a,b)=>a.dist-b.dist);
-        // 同名駅は近接（300m以内）の場合だけ統合。離れた同名駅（例：浅草）は別枠。
-        // 統合時は路線・駅番号をすべて集約する。
-        const unique=[];
-        for(const st of candidates){
-          const existing=unique.find(x=>x.name===st.name && distanceMeters({lat:x.lat,lon:x.lon},{lat:st.lat,lon:st.lon})<=650);
-          if(existing){
-            existing.dist=Math.min(existing.dist,st.dist);
-            if(st.line&&!existing.lines.includes(st.line))existing.lines.push(st.line);
-            for(const code of st.codes||[])if(!existing.codes.includes(code))existing.codes.push(code);
-            if(st.subway)existing.subway=true;
-          } else unique.push({...st,lines:st.line?[st.line]:[],codes:[...(st.codes||[])]});
-        }
+        // 同じ駅名の上下線・複数ホームは1つにまとめ、路線情報を統合して表示。
+        const unique=[]; for(const st of candidates){const existing=unique.find(x=>x.name===st.name);if(existing){existing.dist=Math.min(existing.dist,st.dist);if(st.line&&!existing.lines.includes(st.line))existing.lines.push(st.line);if(st.subway)existing.subway=true;}else unique.push({...st,lines:st.line?[st.line]:[]});}
         unique.sort((a,b)=>a.dist-b.dist);
         if(!unique.length){status.textContent='3km以内の駅が見つかりませんでした。';return;}
-        const visibleStations=unique.slice(0,10);
-        list.replaceChildren(); // 描画直前にも全カードを消去
-        for(const st of visibleStations){
-          const item=document.createElement('div');item.className='station-item';
-          const title=document.createElement('strong');title.textContent=(st.subway?'🚇 ':'🚉 ')+st.name;
-          const details=[];
-          if(st.codes.length) details.push(st.codes.join('・'));
-          if(st.lines.length) details.push(st.lines.join('・'));
-          if(!st.codes.length) details.push('駅番号データなし');
-          const meta=document.createElement('small');meta.textContent=`約${st.dist}m · ${details.join(' ／ ')}`;
-          item.append(title,meta);list.appendChild(item);
-        }
-        status.textContent=`近い順に最大10駅を表示（3km以内：${unique.length}駅・同名駅は650m以内のみ統合、駅番号は取得できたものを全表示） · 路面電車・ライトレール除外`;
-      }catch(e){if(searchSequence===stationSearchSequence){list.replaceChildren();status.textContent='駅情報を取得できませんでした。通信状況を確認して再検索してください。';}}
+        for(const st of unique.slice(0,10)){const item=document.createElement('div');item.className='station-item';const title=document.createElement('strong');title.textContent=(st.subway?'🚇 ':'🚉 ')+st.name;const meta=document.createElement('small');meta.textContent=`約${st.dist}m${st.lines.length?' · '+st.lines.join('・'):''}`;item.append(title,meta);list.appendChild(item);}
+        status.textContent=`近い順に最大10駅を表示（3km以内の候補：${unique.length}駅・同じ駅名の上下線／複数ホームは統合） · 路面電車・ライトレール除外`;
+      }catch(e){status.textContent='駅情報を取得できませんでした。通信状況を確認して再検索してください。';}
     }
     document.getElementById('station-refresh').addEventListener('click',findNearbyStations);
-    // GPS移動時の更新に加え、2分ごとに駅情報を再取得して常時更新する。
-    setInterval(() => { if(lastGpsPoint) findNearbyStations(); }, 120000);
 
     // TPシステムは外部サイトのため、ブラウザのCORS制限で内容を直接取得できない場合があります。
     // 自動取得できた場合のみ「遅れ便情報」等を表示し、取得不可時は誤判定せず公式リンクを案内します。
@@ -965,38 +921,7 @@
     }
     checkHanedaDelay(); setInterval(checkHanedaDelay,60000);
 
-    // 毎日変わる羽田レーダーURLを保存して、ボタンから開く
-    (() => {
-      const input = document.getElementById('haneda-radar-url');
-      const status = document.getElementById('haneda-radar-status');
-      const key = 'kobachaHanedaRadarUrl';
-      const saved = localStorage.getItem(key);
-      if (saved) input.value = saved;
-      document.getElementById('save-haneda-radar-url').addEventListener('click', () => {
-        const value = input.value.trim();
-        try {
-          const parsed = new URL(value);
-          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error('invalid protocol');
-          localStorage.setItem(key, parsed.href);
-          input.value = parsed.href;
-          status.textContent = 'URLを保存しました。明日URLが変わったら、ここを貼り替えて保存してね。';
-        } catch (e) { status.textContent = 'URLの形式を確認してね（https:// または http:// から始まるURL）。'; }
-      });
-      document.getElementById('open-haneda-radar-url').addEventListener('click', () => {
-        const value = input.value.trim();
-        try {
-          const parsed = new URL(value);
-          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error('invalid protocol');
-          localStorage.setItem(key, parsed.href);
-          window.open(parsed.href, '_blank', 'noopener,noreferrer');
-          status.textContent = 'サイトを別タブで開きます。';
-        } catch (e) { status.textContent = '先に有効なURLを貼り付けてね（https:// または http://）。'; }
-      });
-    })();
-
     refreshAll();
-    // ページ表示時にGPS監視を自動開始。位置情報の許可はiPhone／ブラウザ側で必要です。
-    startGps();
     // 60秒ごとに画像を再読み込みします。必要に応じてボタンでも更新できます。
     setInterval(refreshAll, 60000);
   </script>

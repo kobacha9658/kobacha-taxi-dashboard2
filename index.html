@@ -193,7 +193,7 @@
 
 
     .radar-shortcut{position:relative;display:inline-block}.radar-shortcut summary{list-style:none;cursor:pointer}.radar-shortcut summary::-webkit-details-marker{display:none}.radar-shortcut-panel{position:absolute;z-index:50;right:0;top:calc(100% + 8px);width:min(88vw,360px);padding:12px;background:var(--panel,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18)}.radar-shortcut-panel input{box-sizing:border-box;width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit}.radar-shortcut-actions{display:flex;gap:8px;margin-top:8px}.radar-shortcut-actions button{flex:1}
-    .gyogun-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.gyogun-card{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card,rgba(127,127,127,.06));min-width:0}.gyogun-card strong{display:block;margin-bottom:5px}.gyogun-card p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}.gyogun-note{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.10);font-size:.85rem;line-height:1.5}@media(max-width:620px){.gyogun-grid{grid-template-columns:1fr}.radar-shortcut-panel{right:auto;left:0}}
+    
 
 </style>
 </head>
@@ -224,6 +224,7 @@
       <a class="link-button" id="jr-app-open" href="https://jreast-app.onelink.me/AUmo?c=jreappstart&pid=jreast-app&af_ios_url=https%3A%2F%2Fitunes.apple.com%2Fjp%2Fapp%2Fapple-store%2Fid820004378%3Fpt%3D641888%26ct%3Dekinet%26mt%3D8" rel="noopener">🚃 JR東日本アプリ【公式】を開く</a>
       <a class="link-button" id="google-translate-open" href="googletranslate://" target="_blank" rel="noopener noreferrer">🌐 Google翻訳アプリを起動</a>
       <a class="link-button" id="hills-app-open" href="https://apps.apple.com/app/id1537350778" target="_blank" rel="noopener noreferrer">🏙️ ヒルズアプリを開く</a>
+      <a class="link-button" id="gyogun-app-open" href="https://apps.apple.com/app/id6834994252" target="_blank" rel="noopener noreferrer">🐟 魚群アプリを開く</a>
       <a class="link-button" id="haneda-radar-open" href="https://sunny-kasetaku.github.io/haneda-radar/" target="_blank" rel="noopener noreferrer">📡 羽田レーダーを開く ↗</a>
     </nav>
     <section class="section" aria-labelledby="stations-heading">
@@ -280,7 +281,6 @@
           <p class="section-note">待機プール全体と東側を並べて表示</p>
         </div>
       </div>
-      <div class="info-panel" style="display:block;margin-bottom:12px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><strong>🐟 魚群 - 羽田空港アナリティクス</strong><p class="section-note">羽田の到着便・乗り場別の情報を確認</p></div><a class="link-button" href="https://apps.apple.com/jp/app/%E9%AD%9A%E7%BE%A4-%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF-%E3%82%A2%E3%83%8A%E3%83%AA%E3%83%86%E3%82%A3%E3%82%AF%E3%82%B9/id6834994252" target="_blank" rel="noopener noreferrer">魚群アプリを開く ↗</a></div><div class="gyogun-grid"><article class="gyogun-card"><strong>🐟 魚群レーダー</strong><p>今後60分の到着便を乗り場別・座席数別に表示</p></article><article class="gyogun-card"><strong>🚕 番の予想</strong><p>待機列ごとの有利さの目安（◎・○・△）</p></article><article class="gyogun-card"><strong>🛬 滑走路</strong><p>到着便とターミナル到着情報を確認</p></article></div><p class="gyogun-note" id="gyogun-integration-status">表示枠を追加しました。魚群のリアルタイムデータを直接表示するには、提供元データへのアクセス方法・利用条件の確認が必要です。現在ここにはライブデータは表示していません。</p></div>
       <div class="camera-grid">
         <article class="camera">
           <h3 class="camera-title">待機プール</h3>

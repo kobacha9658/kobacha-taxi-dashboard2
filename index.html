@@ -921,9 +921,37 @@
     }
     checkHanedaDelay(); setInterval(checkHanedaDelay,60000);
 
+    // ページ表示時にGPS監視を自動開始。初回はブラウザの許可確認が表示されます。
+    // watchPositionに加え、iOSで監視コールバックが止まった場合に備えて2分ごとに位置を再確認します。
+    function refreshGpsPosition() {
+      if (!('geolocation' in navigator)) return;
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude, lon = pos.coords.longitude;
+          updateAddress(lat, lon, pos.coords.accuracy || 0);
+          const current = {lat, lon};
+          if (!lastStationRefreshPoint || distanceMeters(lastStationRefreshPoint, current) >= 100) {
+            if (stationRefreshTimer) clearTimeout(stationRefreshTimer);
+            stationRefreshTimer = setTimeout(() => {
+              if (typeof findNearbyStations === 'function') findNearbyStations();
+              lastStationRefreshPoint = current;
+            }, 500);
+          }
+        },
+        err => {
+          const messages = {1:'位置情報が拒否されました。Safariの位置情報設定を確認してください。',2:'現在地を取得できません。GPSや通信状況を確認してください。',3:'位置情報の再取得がタイムアウトしました。'};
+          gpsStatus.textContent = messages[err.code] || '位置情報を再取得できません';
+        },
+        {enableHighAccuracy:true, maximumAge:30000, timeout:20000}
+      );
+    }
+
     refreshAll();
     // 60秒ごとに画像を再読み込みします。必要に応じてボタンでも更新できます。
     setInterval(refreshAll, 60000);
+    // GPSはページ起動時に自動開始し、2分ごとにも位置を確認します。
+    startGps();
+    gpsRefreshTimer = setInterval(refreshGpsPosition, 120000);
   </script>
 
 </body>
